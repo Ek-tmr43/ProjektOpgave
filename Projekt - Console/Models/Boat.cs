@@ -17,7 +17,7 @@ namespace Projekt___Console.Models
         public int Capacity { get; set; }
         public bool NeedsMaintenance { get; set; }
 
-        public Boat(string name, string type, string model, int buildYear, bool engine, double size, int capacity,bool needsMaintanance)
+        public Boat(string name, string type, string model, int buildYear, bool engine, double size, int capacity)
         {
             Name = name;
             Type = type;
@@ -37,10 +37,9 @@ namespace Projekt___Console.Models
                 $"Model: {Model}\n" +
                 $"Build Year: {BuildYear}\n" +
                 $"Has engine: {Engine}\n" +
-                $"Size: {Size}\n" +
+                $"Size: {Size} meter(s)\n" +
                 $"Capacity: {Capacity}\n" +
                 $"Needs Maintanance: {NeedsMaintenance}\n";
-                
         }
         
 

@@ -1,1 +1,3 @@
-﻿Console.WriteLine("Hello, World!");
+﻿using Projekt___Console.Models;
+
+Console.WriteLine("Hello, World!");
