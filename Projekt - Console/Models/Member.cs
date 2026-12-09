@@ -20,6 +20,12 @@ namespace Projekt___Console.Models
             Phone = phone;
             Id = nextID++;
         }
+        public void UpdateInfo(string name, string email, int phone)
+        {
+            Name = name;
+            Email = email;
+            Phone = phone;
+        }
 
         public override string ToString()
         {
