@@ -6,7 +6,7 @@ namespace Projekt___Console.Models
 {
     public class Member
     {
-        public static int nextID = 1;
+        private static int nextID = 1;
         public int Id { get; private set;}
         public string Name { get; private set; }
         public string Email { get; private set; }
