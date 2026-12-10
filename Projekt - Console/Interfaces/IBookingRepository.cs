@@ -7,26 +7,24 @@ namespace Projekt___Console.Interfaces
 {
     public interface IBookingRepository
    
-    {
-        BoatBooking Add(BoatBooking booking);
+      
+        {
+            BoatBooking Add(BoatBooking booking);
 
-        List<BoatBooking> GetAll();
+            List<BoatBooking> GetAll();
 
-        BoatBooking? GetById(int id);
+            BoatBooking? GetById(int id);
 
-        List<BoatBooking> SearchByName(string name);
+            BoatBooking? Update(int id, BoatBooking booking);
 
-        List<BoatBooking> GetByMemberId(int memberId);
+            BoatBooking? Delete(int id);
 
-        BoatBooking? Update(int id, BoatBooking booking);
+            void CancelBooking(int id);
 
-        BoatBooking? Delete(int id);
-
-        void CancelBooking(int id);
-
-        bool CheckAvailability(int boatId,
-            DateTime startDate,
-            DateTime endDate,
-            int? excludeId = null);
+            bool CheckAvailability(
+                int boatId,
+                DateTime startDate,
+                DateTime endDate,
+                int? excludeId = null);
+        }
     }
-}
