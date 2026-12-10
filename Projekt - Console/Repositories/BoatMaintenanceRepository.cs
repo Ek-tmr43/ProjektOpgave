@@ -1,6 +1,7 @@
 ﻿using Projekt___Console.Models;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
@@ -27,5 +28,23 @@ namespace Projekt___Console.Repositories
                 Console.WriteLine(bm);
             }
         }
+
+        public void SpecificBoat(Boat boat)
+        {
+            bool foundMaintenanceInfo = false;
+
+          foreach(BoatMaintenance bm in _boatMaintenance.Values)
+            {
+                if (bm.Boat == boat)
+                {
+                    Console.WriteLine(bm);
+                    foundMaintenanceInfo = true;
+                }
+            }
+
+          if(foundMaintenanceInfo==false)
+                Console.WriteLine("This boat does not have any saved maintenance");
+        }
     }
+
 }

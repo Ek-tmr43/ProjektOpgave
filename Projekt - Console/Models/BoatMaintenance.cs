@@ -29,19 +29,19 @@ namespace Projekt___Console.Models
         {
             IsCompleted = true;
             EndDate = DateTime.Now;
+            Boat.NeedsMaintenance = false;
         }
 
+        
         public override string ToString()
         {
             return $"----- Boat Maintenance ID: {ID} ------\n" +
-                $"Which boat: {Boat}\n" +
+                $"Which boat:\n{Boat}\n" +
                 $"Description: {Description}\n\n" +
                 $"Start Date: {StartDate}\n" +
                 $"End Date: {EndDate}\n\n" +
-                $"Is Fixed: {IsCompleted}\n" +
+                $"Is Fixed: {IsCompleted}\n\n" +
                 $"-----------------------------------";
         }
-
-
     }
 }

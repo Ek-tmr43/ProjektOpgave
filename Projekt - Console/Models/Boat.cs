@@ -41,7 +41,5 @@ namespace Projekt___Console.Models
                 $"Capacity: {Capacity}\n" +
                 $"Needs Maintanance: {NeedsMaintenance}\n";
         }
-        
-
     }
 }
