@@ -2,10 +2,11 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-
+using Projekt___Console.Interfaces;
 namespace Projekt___Console.Repositories
+
 {
-    public class MemberRepository
+    public class MemberRepository : IMemberRepository
     {
         private List<Member> _members = new List<Member>();
 
@@ -40,6 +41,31 @@ namespace Projekt___Console.Repositories
             {
                 _members.Remove(member);
             }
+
+        }
+
+        public void Update(int id, string name, string email, int phone)
+        {
+            Member? member = GetById(id);
+
+            if (member != null)
+            {
+                member.UpdateInfo(name, email, phone);
+            }
+        }
+        public List<Member> Search(string name)
+        {
+            List<Member> results = new List<Member>();
+
+            foreach (Member member in _members)
+            {
+                if (member.Name.ToLower().Contains(name.ToLower()))
+                {
+                    results.Add(member);
+                }
+            }
+
+            return results;
         }
 
     }
