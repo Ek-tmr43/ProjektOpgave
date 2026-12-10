@@ -8,131 +8,123 @@ namespace Projekt___Console.Repositories
 {
      public class BoatBookingRepository
     {
+   
+            public List<BoatBooking> _bookings;
+            public int _nextId;
 
-        public List<BoatBooking> _bookings;
-        private int _nextId;
-
-
-        
-        public BoatBookingRepository()
-        {
-            _bookings = new List<BoatBooking>();
-            _nextId = 1;
-        }
-
-        
-        public BoatBooking Add(BoatBooking booking)
-        {
-            if (!CheckAvailability(booking.BoatId,
-                booking.StartDate, booking.EndDate))
+            public BoatBookingRepository()
             {
-                throw new InvalidOperationException(
-                    "The boat is not available");
+                _bookings = new List<BoatBooking>();
+                _nextId = 1;
             }
 
-            booking.ID = _nextId++;
-            booking.Confirm();
-
-            _bookings.Add(booking);
-
-            return booking;
-        }
-
-        
-        public List<BoatBooking> GetAll()
-        {
-            return new List<BoatBooking>(_bookings);
-        }
-
-        
-        public BoatBooking? GetById(int id)
-        {
-            return _bookings.Find(b => b.ID == id);
-        }
-
-        
-        public List<BoatBooking> SearchByName(string name)
-        {
-            return _bookings.Where(b =>
-                b.Name.Contains(name,
-                StringComparison.OrdinalIgnoreCase))
-                .ToList();
-        }
-
-        
-        public List<BoatBooking> GetByMemberId(int memberId)
-        {
-            return _bookings.Where(b =>
-                b.MemberId == memberId).ToList();
-        }
-
-        
-        public BoatBooking? Update(int id,
-            BoatBooking booking)
-        {
-            BoatBooking? existing = GetById(id);
-
-            if (existing == null)
+           
+            public BoatBooking Add(BoatBooking booking)
             {
-                return null;
+                booking.IsAvailable = CheckAvailability(
+                    booking.BoatId,
+                    booking.StartDate,
+                    booking.EndDate);
+
+                if (!booking.IsAvailable)
+                {
+                    throw new InvalidOperationException(
+                        "The boat is not available");
+                }
+
+                booking.ID = _nextId++;
+                booking.Confirm();
+
+                _bookings.Add(booking);
+
+                return booking;
             }
 
-            if (!CheckAvailability(booking.BoatId,
-                booking.StartDate, booking.EndDate, id))
+            
+            public List<BoatBooking> GetAll()
             {
-                throw new InvalidOperationException(
-                    "The boat is not available");
+                return new List<BoatBooking>(_bookings);
             }
 
-            existing.Name = booking.Name;
-            existing.StartDate = booking.StartDate;
-            existing.EndDate = booking.EndDate;
-            existing.MemberId = booking.MemberId;
-            existing.BoatId = booking.BoatId;
-
-            return existing;
-        }
-
-    
-        public BoatBooking? Delete(int id)
-        {
-            BoatBooking? booking = GetById(id);
-
-            if (booking != null)
+            
+            public BoatBooking? GetById(int id)
             {
-                _bookings.Remove(booking);
+                return _bookings.Find(b => b.ID == id);
             }
 
-            return booking;
-        }
-
-        
-        public void CancelBooking(int id)
-        {
-            BoatBooking? booking = GetById(id);
-
-            if (booking != null)
+            
+            public BoatBooking? Update(int id, BoatBooking booking)
             {
-                booking.Cancel();
-            }
-        }
+                BoatBooking? existingBooking = GetById(id);
 
-        public bool CheckAvailability(int boatId,
-            DateTime startDate, DateTime endDate,
-            int? excludeId = null)
-        {
-            if (endDate <= startDate)
+                if (existingBooking == null)
+                {
+                    return null;
+                }
+
+                if (!CheckAvailability(
+                    booking.BoatId,
+                    booking.StartDate,
+                    booking.EndDate,
+                    id))
+                {
+                    throw new InvalidOperationException(
+                        "The boat is not available");
+                }
+
+                existingBooking.Name = booking.Name;
+                existingBooking.MemberId = booking.MemberId;
+                existingBooking.BoatId = booking.BoatId;
+                existingBooking.StartDate = booking.StartDate;
+                existingBooking.EndDate = booking.EndDate;
+                existingBooking.IsAvailable = true;
+
+                return existingBooking;
+            }
+
+           
+            public BoatBooking? Delete(int id)
             {
-                throw new ArgumentException(
-                    "Invalid booking period");
+                BoatBooking? booking = GetById(id);
+
+                if (booking != null)
+                {
+                    _bookings.Remove(booking);
+                }
+
+                return booking;
             }
 
-            return !_bookings.Any(b =>
-                b.BoatId == boatId &&
-                b.ID != excludeId &&
-                b.Status != "Cancelled" &&
-                startDate < b.EndDate &&
-                endDate > b.StartDate);
+           
+            public void CancelBooking(int id)
+            {
+                BoatBooking? booking = GetById(id);
+
+                if (booking != null)
+                {
+                    booking.Cancel();
+                }
+            }
+
+           
+            public bool CheckAvailability(
+                int boatId,
+                DateTime startDate,
+                DateTime endDate,
+                int? excludeId = null)
+            {
+                if (endDate <= startDate)
+                {
+                    throw new ArgumentException(
+                        "Invalid booking period");
+                }
+
+                return !_bookings.Any(b =>
+                    b.BoatId == boatId &&
+                    b.ID != excludeId &&
+                    b.Status != "Cancelled" &&
+                    startDate < b.EndDate &&
+                    endDate > b.StartDate);
+            }
         }
     }
-}
