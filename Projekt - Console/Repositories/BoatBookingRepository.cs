@@ -119,12 +119,12 @@ namespace Projekt___Console.Repositories
                         "Invalid booking period");
                 }
 
-                return !_bookings.Any(b =>
-                    b.BoatId == boatId &&
-                    b.ID != excludeId &&
-                    b.Status != "Cancelled" &&
-                    startDate < b.EndDate &&
-                    endDate > b.StartDate);
+            return !_bookings.Any(b =>
+                b.BoatId == boatId &&
+                b.ID != excludeId &&
+                b.Status != "Cancelled" &&
+                startDate < b.EndDate &&
+                endDate > b.StartDate);
             }
         }
     }
