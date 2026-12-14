@@ -6,25 +6,24 @@ using System.Text;
 namespace Projekt___Console.Interfaces
 {
     public interface IBookingRepository
-   
-      
-        {
-            BoatBooking Add(BoatBooking booking);
 
-            List<BoatBooking> GetAll();
+    {
+        BoatBooking Add(BoatBooking booking);
 
-            BoatBooking? GetById(int id);
+        List<BoatBooking> GetAll();
 
-            BoatBooking? Update(int id, BoatBooking booking);
+        BoatBooking? GetById(int id);
 
-            BoatBooking? Delete(int id);
+        BoatBooking? Update(int id, BoatBooking booking);
 
-            void CancelBooking(int id);
+        BoatBooking? Delete(int id);
 
-            bool CheckAvailability(
-                int boatId,
-                DateTime startDate,
-                DateTime endDate,
-                int? excludeId = null);
-        }
+        void CancelBooking(int id);
+
+        bool CheckAvailability(
+            int boatId,
+            DateTime startDate,
+            DateTime endDate,
+            int? excludeId = null);
     }
+}
