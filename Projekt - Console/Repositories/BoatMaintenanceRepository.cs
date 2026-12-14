@@ -15,10 +15,9 @@ namespace Projekt___Console.Repositories
 
         public void Add(BoatMaintenance boatMaintenance)
         {
-            foreach(BoatMaintenance bm in _boatMaintenance.Values)
+            if (_boatMaintenance.ContainsKey(boatMaintenance.ID))
             {
-                if (bm.ID == boatMaintenance.ID)
-                    throw new BoatMaintenanceAlreadyExistsException("This Boat maintenance has already been added");
+                throw new BoatMaintenanceAlreadyExistsException("This Boat maintenance has already been added");
             }
             _boatMaintenance.Add(boatMaintenance.ID, boatMaintenance);
         }
