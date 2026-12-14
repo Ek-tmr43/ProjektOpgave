@@ -1,4 +1,5 @@
-﻿using Projekt___Console.Models;
+﻿using Projekt___Console.Exceptions;
+using Projekt___Console.Models;
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -14,7 +15,7 @@ namespace Projekt___Console.Repositories
         {
             foreach (Boat b in _boat.Values)
                 if (b.ID == boat.ID)
-                    throw new ArgumentException("This boat has already been added");
+                    throw new BoatAlreadyExistsException("This boat has already been added");
             _boat.Add(boat.ID, boat);
         }
 

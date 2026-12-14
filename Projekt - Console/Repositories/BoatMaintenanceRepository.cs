@@ -1,4 +1,5 @@
-﻿using Projekt___Console.Models;
+﻿using Projekt___Console.Exceptions;
+using Projekt___Console.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.Design;
@@ -13,6 +14,11 @@ namespace Projekt___Console.Repositories
 
         public void Add(BoatMaintenance boatMaintenance)
         {
+            foreach(BoatMaintenance bm in _boatMaintenance.Values)
+            {
+                if (bm.ID == boatMaintenance.ID)
+                    throw new BoatMaintenanceAlreadyExistsException("This Boat maintenance has already been added");
+            }
             _boatMaintenance.Add(boatMaintenance.ID, boatMaintenance);
         }
 
@@ -43,6 +49,22 @@ namespace Projekt___Console.Repositories
             }
 
           if(foundMaintenanceInfo==false)
+                Console.WriteLine("This boat does not have any saved maintenance");
+        }
+        public void SpecificBoatByID(int id)
+        {
+            bool foundMaintenanceInfo = false;
+
+            foreach (BoatMaintenance bm in _boatMaintenance.Values)
+            {
+                if (bm.ID == id)
+                {
+                    Console.WriteLine(bm);
+                    foundMaintenanceInfo = true;
+                }
+            }
+
+            if (foundMaintenanceInfo == false)
                 Console.WriteLine("This boat does not have any saved maintenance");
         }
     }
