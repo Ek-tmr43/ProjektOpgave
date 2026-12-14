@@ -13,6 +13,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Projekt - Console\Projekt - Console.csproj" />
+    <ProjectReference Include="..\ProjektOpgave - Emre og Deniz\ProjektOpgave - Emre og Deniz.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
   </ItemGroup>
 

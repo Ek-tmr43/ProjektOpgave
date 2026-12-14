@@ -24,6 +24,10 @@ namespace Projekt___Console.Repositories
 
         public void Remove(int id)
         {
+            if (!_boatMaintenance.ContainsKey(id))
+            {
+                throw new BoatMaintenanceNotFoundException("Boat Maintenance is not found and does not exist");
+            }
             _boatMaintenance.Remove(id);
         }
 
