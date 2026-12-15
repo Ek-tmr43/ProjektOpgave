@@ -3,61 +3,70 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Projekt___Console.Interfaces;
+using Projekt___Console.Exceptions;
 namespace Projekt___Console.Repositories
 
 {
     public class MemberRepository : IMemberRepository
     {
-        private List<Member> _members = new List<Member>();
+        private Dictionary <int, Member> _members = new Dictionary <int, Member>();
 
         public void Add(Member member)
         {
-            _members.Add(member);
+            if (_members.ContainsKey(member.Id))
+            {
+                throw new MemberAlreadyExistsException("Member already exists");
+            }
+
+            _members.Add(member.Id, member);
         }
 
         public List <Member> GetAll()
         {
-            return new List<Member>(_members);
+            return new List<Member>(_members.Values);
         }
 
         public Member? GetById(int id)
         {
-            foreach (Member member in _members)
+            if (_members.ContainsKey(id))
             {
-                if (member.Id == id)
-                {
-                    return member;
-                }
-
-
+                return _members[id];
             }
+
             return null;
         }
-            public void Remove(int id)
+
+        public void Remove(int id)
         {
             Member? member = GetById(id);
 
-            if (member != null)
-            {
-                _members.Remove(member);
-            }
+                if (member == null)
+                {
+                    throw new MemberNotFoundException("Member not found");
+                }
 
+            _members.Remove(id);
         }
+
+        
 
         public void Update(int id, string name, string email, int phone)
         {
             Member? member = GetById(id);
 
-            if (member != null)
+            if (member == null)
             {
-                member.UpdateInfo(name, email, phone);
+                throw new MemberNotFoundException("Member not found");
             }
-        }
+
+            member.UpdateInfo(name, email, phone);
+            }
+        
         public List<Member> Search(string name)
         {
             List<Member> results = new List<Member>();
 
-            foreach (Member member in _members)
+            foreach (Member member in _members.Values)
             {
                 if (member.Name.ToLower().Contains(name.ToLower()))
                 {
