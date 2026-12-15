@@ -7,12 +7,12 @@ namespace Projekt___Console.Models
     public class Event
     {
         private static int _nextID = 1;
-        public int ID { get; set; }
-        public string Name { get; set; } 
-        public string Description { get; set; } 
-        public DateTime EventDate { get; set; }
-        public string Location { get; set; } 
-        public int MaxParticipants { get; set; }
+        public int ID { get; private set; }
+        public string Name { get; private set; } 
+        public string Description { get; private set; } 
+        public DateTime EventDate { get;  private set; }
+        public string Location { get; private set; } 
+        public int MaxParticipants { get; private set; }
 
         public Event (string name, string description, DateTime eventDate, string location, int maxParticipants)
         {
@@ -34,11 +34,11 @@ namespace Projekt___Console.Models
         }
         public override string ToString()
         {
-            return $" ID:{ID}n"+
-                $" Name:{ Name}/n"+
-                $" EventDate: { EventDate}/n"+
-                $"Description: { Description}/n"+
-                $" Location:{ Location} /n"+
+            return $" ID:{ID}\n" +
+                $" Name:{ Name}\n" +
+                $" EventDate: { EventDate}\n" +
+                $"Description: { Description}\n" +
+                $" Location:{ Location} \n" +
                 $"Max Participants:{ MaxParticipants}";
         }
        

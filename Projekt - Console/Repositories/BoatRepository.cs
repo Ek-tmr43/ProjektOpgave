@@ -1,4 +1,5 @@
 ﻿using Projekt___Console.Exceptions;
+using Projekt___Console.Interfaces;
 using Projekt___Console.Models;
 using System;
 using System.Collections.Generic;
@@ -7,29 +8,31 @@ using System.Text;
 
 namespace Projekt___Console.Repositories
 {
-    public class BoatRepository
+    public class BoatRepository:IBoatRepository
     {
-        private Dictionary<int, Boat> _boat = new Dictionary<int, Boat>();
+        private Dictionary<int, Boat> _boats = new Dictionary<int, Boat>();
 
         public void Add(Boat boat)
         {
-            foreach (Boat b in _boat.Values)
-                if (b.ID == boat.ID)
-                    throw new BoatAlreadyExistsException("This boat has already been added");
-            _boat.Add(boat.ID, boat);
+            if (_boats.ContainsKey(boat.ID))
+            {
+                throw new BoatAlreadyExistsException("This Boat already exists");
+            }
+            _boats.Add(boat.ID, boat);
         }
 
         public void Remove(int id)
         {
-            _boat.Remove(id);
+            if (!_boats.ContainsKey(id))
+            {
+                throw new BoatNotFoundException("Boat is not found and does not exist");
+            }
+            _boats.Remove(id);
         }
 
-        public void Print()
+        public List<Boat> GetAll()
         {
-            foreach(Boat b in _boat.Values)
-            {
-                Console.WriteLine(b);
-            }
+            return new List<Boat>(_boats.Values);
         }
 
         

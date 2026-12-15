@@ -1,4 +1,5 @@
 ﻿using Projekt___Console.Exceptions;
+using Projekt___Console.Interfaces;
 using Projekt___Console.Models;
 using System;
 using System.Collections.Generic;
@@ -8,65 +9,60 @@ using System.Text;
 
 namespace Projekt___Console.Repositories
 {
-    public class BoatMaintenanceRepository
+    public class BoatMaintenanceRepository : IBoatMaintenanceRepository
     {
         private Dictionary<int, BoatMaintenance> _boatMaintenance = new Dictionary<int, BoatMaintenance>();
 
         public void Add(BoatMaintenance boatMaintenance)
         {
-            foreach(BoatMaintenance bm in _boatMaintenance.Values)
+            if (_boatMaintenance.ContainsKey(boatMaintenance.ID))
             {
-                if (bm.ID == boatMaintenance.ID)
-                    throw new BoatMaintenanceAlreadyExistsException("This Boat maintenance has already been added");
+                throw new BoatMaintenanceAlreadyExistsException("This Boat maintenance has already been added");
             }
             _boatMaintenance.Add(boatMaintenance.ID, boatMaintenance);
         }
 
         public void Remove(int id)
         {
+            if (!_boatMaintenance.ContainsKey(id))
+            {
+                throw new BoatMaintenanceNotFoundException("Boat Maintenance is not found and does not exist");
+            }
             _boatMaintenance.Remove(id);
         }
 
-        public void Print()
+        public List<BoatMaintenance> GetAll()
         {
-            foreach(BoatMaintenance bm in _boatMaintenance.Values)
-            {
-                Console.WriteLine(bm);
-            }
+            return new List<BoatMaintenance>(_boatMaintenance.Values);
         }
 
-        public void SpecificBoat(Boat boat)
-        {
-            bool foundMaintenanceInfo = false;
 
-          foreach(BoatMaintenance bm in _boatMaintenance.Values)
-            {
-                if (bm.Boat == boat)
-                {
-                    Console.WriteLine(bm);
-                    foundMaintenanceInfo = true;
-                }
-            }
-
-          if(foundMaintenanceInfo==false)
-                Console.WriteLine("This boat does not have any saved maintenance");
-        }
-        public void SpecificBoatByID(int id)
+        public List<BoatMaintenance> GetByBoat(Boat boat)
         {
-            bool foundMaintenanceInfo = false;
+            List<BoatMaintenance> SpecificBoatMaintenance = new List<BoatMaintenance>();
 
             foreach (BoatMaintenance bm in _boatMaintenance.Values)
             {
+                if (bm.Boat == boat)
+                {
+                    SpecificBoatMaintenance.Add(bm);
+                }   
+            }
+            return SpecificBoatMaintenance;
+        }
+       public List<BoatMaintenance> GetByBoatID(int id)
+        {
+            List<BoatMaintenance> SpecifikBoatIDMaintenance = new List<BoatMaintenance>();
+            foreach(BoatMaintenance bm in _boatMaintenance.Values)
+            {
                 if (bm.ID == id)
                 {
-                    Console.WriteLine(bm);
-                    foundMaintenanceInfo = true;
+                    SpecifikBoatIDMaintenance.Add(bm);
                 }
             }
-
-            if (foundMaintenanceInfo == false)
-                Console.WriteLine("This boat does not have any saved maintenance");
+            return SpecifikBoatIDMaintenance;
         }
+       
     }
 
 }

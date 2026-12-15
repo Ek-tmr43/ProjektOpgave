@@ -12,7 +12,7 @@ namespace Projekt___Console.Models
         public string Name { get; set; }
         public int MemberId { get; set; }
         public int BoatId { get; set; }
-        public DateTime StartDate { get; set; }
+        public DateTime StartDate { get; set;}
         public DateTime EndDate { get; set; }
         public string Status { get; set; }
         public bool IsAvailable { get; set; } = true;
@@ -95,7 +95,7 @@ namespace Projekt___Console.Models
 
         public override string ToString()
         {
-            return $"ID: {ID}, " +
+            return $"BoatBookingID: {ID}, " +
                    $"Name: {Name}, " +
                    $"Member ID: {MemberId}, " +
                    $"Boat ID: {BoatId}, " +
