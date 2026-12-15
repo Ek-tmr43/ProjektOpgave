@@ -26,11 +26,12 @@ namespace Projekt___Console.Repositories
             if (!_events.ContainsKey(id))
             {
                 throw new EventNotFoundException("Event is not found and does not exist");
-                _events.Remove(id);
+               
             }
+            _events.Remove(id);
 
         }
-        public void Update (Event NewEvent)
+        public void Update (Event newEvent)
         {
             if (!_events.ContainsKey(newEvent.ID))
             {
