@@ -45,10 +45,22 @@ namespace Projekt___Console.Repositories
             return ev;
         }
 
-        public List <Event> Search (string name)
+        public List <Event> GetAll()
         {
             List<Event> result = new List<Event>();
+
                 foreach (Event e in _events.Values)
+            {
+                {
+                    result.Add(e);
+                }
+            }
+            return result;
+        }
+        public List <Event> search (string name)
+        {
+            List<Event> result = new List<Event>();
+            foreach ( Event e in _events.Values)
             {
                 if (e.Name.ToLower().Contains(name.ToLower()))
                 {
