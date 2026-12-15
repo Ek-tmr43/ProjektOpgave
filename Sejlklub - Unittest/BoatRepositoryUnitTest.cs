@@ -6,15 +6,19 @@ using Projekt___Console.Repositories;
 
 [TestClass]
 public class BoatRepositoryUnitTest
+
 {
     [TestMethod]
-    public void TestBoatAlreadyExistsException()
+    public void TestAddAndException()
     {
         BoatRepository boats = new BoatRepository();
         Boat boat = new Boat("EK", "SailBoat", "EK432", 2020, false, 8.2, 4);
         boats.Add(boat);
+        List<Boat> boatsInRepository = boats.GetAll();
 
+        Assert.AreEqual(1, boatsInRepository.Count);
         Assert.ThrowsExactly<BoatAlreadyExistsException>(() => boats.Add(boat));
+        
     }
 
     [TestMethod]

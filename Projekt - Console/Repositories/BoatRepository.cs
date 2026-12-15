@@ -35,8 +35,42 @@ namespace Projekt___Console.Repositories
             return new List<Boat>(_boats.Values);
         }
 
+        public Boat GetByID(int id)
+        {
+            if (!_boats.ContainsKey(id))
+            {
+                throw new BoatNotFoundException("Boat is not found or doesnt exist");
+            }
+            return _boats[id];
+        }
+
+       public List<Boat> GetBoatsNeedingMaintenance()
+        {
+            List<Boat> BoatsNeedsMaintenance = new List<Boat>();
+
+            foreach(Boat b in _boats.Values)
+            {
+                if (b.NeedsMaintenance == true)
+                {
+                    BoatsNeedsMaintenance.Add(b);
+                }
+            }
+            return BoatsNeedsMaintenance;
+        }
+
+        public List<Boat> GetByType(string type)
+        {
+            List<Boat> BoatByType = new List<Boat>();
+            foreach(Boat b in _boats.Values)
+            {
+                if (b.Type == type)
+                {
+                    BoatByType.Add(b);
+                }
+            }
+            return BoatByType;
+        }
+
         
-
-
     }
 }
