@@ -1,23 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Projekt___Console.Models;
 
 namespace Projekt___Console.Interfaces
 {
     public interface IEventRepository
     {
-        int ID { get; }
-        string Name { get; }
-        string Description { get; }
-        DateTime EventDate { get; }
-        string Location { get; }
-        int MaxParticipants { get; }
-
-        void UpdateInfo(string name, string description, DateTime eventDate, string location, int maxParticipants);
-        bool CheckCapacity(int currentRegistrationCount);
-
-
-
+        void Add(Event newEvent);
+        void Remove(int id);
+        void Update(int id, string name, string description, DateTime eventDate, string location, int maxParticipants);
+        Event? GetById(int id);
+        List<Event> GetAll();
+        List<Event> Search(string name);
 
     }
 }
