@@ -11,13 +11,16 @@ namespace Projekt___Console.Repositories
     {
         private Dictionary <int, Member> _members = new Dictionary <int, Member>();
 
+        private int nextID = 1;
+
         public void Add(Member member)
         {
-            if (_members.ContainsKey(member.Id))
+            if (member.Id!=0)
             {
                 throw new MemberAlreadyExistsException("Member already exists");
             }
 
+            member.Id = nextID++;
             _members.Add(member.Id, member);
         }
 
