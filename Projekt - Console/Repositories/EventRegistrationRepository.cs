@@ -32,19 +32,23 @@ namespace Projekt___Console.Repositories
             {
                 throw new EventNotFoundException("Event not found");
             }
+            if (!selectedEvent.IsAvailable)
+            {
+                throw new EventNotAvailablaExpection("Event is not available for registration");
+            }
            
 
             foreach (EventRegistration registration in _registrations.Values)
             {
                 if (registration.MemberID== newRegistration.MemberID && registration.EventID == newRegistration.EventID)
                     {
-                    throw new InvalidOperationException("Member is already registered for this event");
+                    throw new EventRegistrationAlreadyExistsException("Member is already registered for this event");
                     }
             }
             int registeredCount = GetByEventId(newRegistration.EventID).Count;
             if (registeredCount>= selectedEvent.MaxParticipants)
             {
-                throw new InvalidOperationException("Event is fully booked");
+                throw new EventFullyBookedException("Event is fully booked");
             }
 
 
@@ -54,7 +58,7 @@ namespace Projekt___Console.Repositories
         {
             if (!_registrations.ContainsKey(id))
             {
-                throw new KeyNotFoundException("Registration not found");
+                throw new EventNotFoundException("Registration not found");
             }
             _registrations.Remove(id);
         }

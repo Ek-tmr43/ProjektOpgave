@@ -9,7 +9,7 @@ namespace Projekt___Console.Interfaces
     {
         void Add(Event newEvent);
         void Remove(int id);
-        void Update(int id, string name, string description, DateTime eventDate, string location, int maxParticipants);
+        void Update(int id, string name, string description, DateTime eventDate, string location, int maxParticipants,string status);
         Event? GetById(int id);
         List<Event> GetAll();
         List<Event> Search(string name);

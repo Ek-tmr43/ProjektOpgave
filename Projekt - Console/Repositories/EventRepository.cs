@@ -33,13 +33,13 @@ namespace Projekt___Console.Repositories
             _events.Remove(id);
 
         }
-        public void Update (int id, string name, string description, DateTime eventDate, string location, int maxParticipants)
+        public void Update (int id, string name, string description, DateTime eventDate, string location, int maxParticipants, string status)
         {
             if (!_events.TryGetValue(id, out Event? ev ))
             {
                 throw new EventNotFoundException("Event is not found and does not exist");
             }
-            ev.UpdateInfo(name, description, eventDate, location, maxParticipants);
+            ev.UpdateInfo(name, description, eventDate, location, maxParticipants, status);
         }
         public Event? GetById(int id)
         {
