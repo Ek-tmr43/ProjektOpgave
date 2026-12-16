@@ -36,7 +36,7 @@ boatMaintenanceRepo.Add(bm1);
 
 
 //Oprettelse af Members
-Member member1 = new Member("Lars Bo", "Larsbo@gmail.com", 42795611);
+Member member1 = new Member("Lars Bo", "Larsbo@gmail.com", "+45 42506723");
 
 //Tilføjelse af Members til Reposiory
 
