@@ -9,9 +9,9 @@ namespace Projekt___Console.Models
         public int Id { get; internal set;}
         public string Name { get; private set; }
         public string Email { get; private set; }
-        public int Phone { get; private set; }
+        public string Phone { get; private set; }
 
-        public Member (string name, string email, int phone, bool isAdmin = false)
+        public Member (string name, string email, string phone, bool isAdmin = false)
         {
            
             Name = name;
@@ -19,7 +19,7 @@ namespace Projekt___Console.Models
             Phone = phone;
             IsAdmin = isAdmin;
         }
-        public void UpdateInfo(string name, string email, int phone)
+        public void UpdateInfo(string name, string email, string phone)
         {
             Name = name;
             Email = email;

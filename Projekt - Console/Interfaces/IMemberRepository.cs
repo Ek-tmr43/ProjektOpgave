@@ -9,7 +9,7 @@ namespace Projekt___Console.Interfaces
     {
         void Add(Member member);
         void Remove(int id);
-        void Update(int id, string name, string email, int phone);
+        void Update(int id, string name, string email, string phone);
         Member? GetById(int id);
         List<Member> GetAll();
         List<Member> Search(string name);
