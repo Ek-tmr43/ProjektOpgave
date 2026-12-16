@@ -7,7 +7,7 @@ namespace Projekt___Console.Models
 
     public class BoatBooking
     {
-
+        //properties
         public int ID { get; set; }
         public string Name { get; set; }
         public int MemberId { get; set; }
@@ -17,7 +17,8 @@ namespace Projekt___Console.Models
         public string Status { get; set; }
         public bool IsAvailable { get; set; } = true;
 
-
+        //oprettet konstruktør med 8 parametre for at angive alle booking oplysninger til et nyt objekt.//
+        // Benytte "&&" da både  "IsAvailable", og "Checkdate" skal være gyldige før resultatet kan være "true".//
         public BoatBooking(int id, string name, int memberId, int boatId, DateTime startDate, DateTime endDate,
             string status, bool isAvailable)
         {
@@ -31,7 +32,7 @@ namespace Projekt___Console.Models
             IsAvailable = isAvailable && CheckDate();
         }
 
-
+        //Oprettet parameterløs konstruktør for at tildele oplysninger efterfølgende.//
         public BoatBooking()
         {
             Name = "";
@@ -41,7 +42,7 @@ namespace Projekt___Console.Models
             IsAvailable = true;
         }
 
-
+        //oprettet constructor med 6 parameter, som er constructor overloading for at gøre de
         public BoatBooking(int id, string name,
             int memberId, int boatId,
             DateTime startDate, DateTime endDate)

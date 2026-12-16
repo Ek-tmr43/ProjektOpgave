@@ -1,12 +1,14 @@
-﻿using Projekt___Console.Models;
+﻿using Projekt___Console.Interfaces;
+using Projekt___Console.Models;
 using System;
+
 using System.Collections.Generic;
 using System.Text;
 using System.Xml.Linq;
 
 namespace Projekt___Console.Repositories
 {
-     public class BoatBookingRepository
+     public class BoatBookingRepository:IBookingRepository
     {
    
             public List<BoatBooking> _bookings;
