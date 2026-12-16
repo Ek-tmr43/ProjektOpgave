@@ -12,13 +12,14 @@ namespace Projekt___Console.Repositories
     public class BoatMaintenanceRepository : IBoatMaintenanceRepository
     {
         private Dictionary<int, BoatMaintenance> _boatMaintenance = new Dictionary<int, BoatMaintenance>();
-
+        private int _nextID = 1;
         public void Add(BoatMaintenance boatMaintenance)
         {
             if (_boatMaintenance.ContainsKey(boatMaintenance.ID))
             {
                 throw new BoatMaintenanceAlreadyExistsException("This Boat maintenance has already been added");
             }
+            boatMaintenance.ID = _nextID++;
             _boatMaintenance.Add(boatMaintenance.ID, boatMaintenance);
         }
 
@@ -62,7 +63,5 @@ namespace Projekt___Console.Repositories
             }
             return SpecifikBoatIDMaintenance;
         }
-       
     }
-
 }

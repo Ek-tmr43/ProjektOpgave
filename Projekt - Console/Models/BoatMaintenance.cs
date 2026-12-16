@@ -6,8 +6,7 @@ namespace Projekt___Console.Models
 {
     public class BoatMaintenance
     {
-        private static int _nextID = 1;
-        public int ID { get; private set; }
+        public int ID { get; set; }
         public Boat Boat { get;  set; }
         public string Description { get; set; }
         public DateTime StartDate { get; set; }
@@ -20,7 +19,6 @@ namespace Projekt___Console.Models
             Description = description;
             StartDate = startDate;
             EndDate = null;
-            ID = _nextID++;
             IsCompleted = false;
             Boat.NeedsMaintenance = true;
         }

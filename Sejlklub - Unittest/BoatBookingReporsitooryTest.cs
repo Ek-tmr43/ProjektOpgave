@@ -7,7 +7,7 @@ using System.Text;
 
 
 [TestClass]
-public class BoatBookingTest
+public class BoatBookingReporsitooryTest
 {
 
     private BoatBooking _booking = null!;
