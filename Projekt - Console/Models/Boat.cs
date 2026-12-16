@@ -22,7 +22,7 @@ namespace Projekt___Console.Models
             Type = type;
             Model = model;
             BuildYear = buildYear;
-            Engine = true;
+            Engine = engine;
             Size = size;
             Capacity = capacity;
             NeedsMaintenance = false;

@@ -63,7 +63,5 @@ namespace Projekt___Console.Repositories
             }
             return SpecifikBoatIDMaintenance;
         }
-       
     }
-
 }
