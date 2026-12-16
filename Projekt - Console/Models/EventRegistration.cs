@@ -8,13 +8,15 @@ namespace Projekt___Console.Models
     {
         private static int _nextID = 1;
         public int ID { get; private set; }
-        public string Name { get; private set; }
+        public int MemberID { get; private set; }
+        public int EventID { get; private set; }
         public DateTime RegistrationDate { get; private set; }
 
-        public EventRegistration(string name, DateTime registrationDate )
+        public EventRegistration (int memberID,int eventID, DateTime registrationDate)
         {
             ID = _nextID++;
-            Name = name;
+            MemberID = memberID;
+            EventID = eventID;
             RegistrationDate = registrationDate;
         }
 
@@ -26,7 +28,8 @@ namespace Projekt___Console.Models
         public override string ToString()
         {
             return $"ID:{ID}\n" +
-                $"Name:{Name}\n" +
+                $"Member ID:{MemberID}\n" +
+                $"Event ID:{EventID}\n"+
                 $"RegistrationDate:{RegistrationDate}";
         }
 

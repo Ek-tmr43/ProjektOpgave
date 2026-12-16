@@ -7,7 +7,6 @@ using System.Runtime.InteropServices;
 
 [TestClass]
 public class BoatRepositoryUnitTest
-
 {
     private BoatRepository _boats;
     [TestInitialize]
@@ -15,6 +14,7 @@ public class BoatRepositoryUnitTest
     {
         _boats = new BoatRepository();
     }
+
     [TestMethod]
     public void TestAddAndBoatAlreadyExistsException()
     {
@@ -90,7 +90,7 @@ public class BoatRepositoryUnitTest
     }
 
     [TestMethod]
-    public void GetBoatsByTypeMethod()
+    public void TestGetBoatsByTypeMethod()
     {
         Boat boat = new Boat("EK", "SailBoat", "EK432", 2020, false, 8.2, 4);
         Boat boat2 = new Boat("DD", "MotorBoat", "DD32", 2020, true, 6.2, 2);
@@ -105,4 +105,44 @@ public class BoatRepositoryUnitTest
         Assert.HasCount(2, boatsByType);
     }
 
+    [TestMethod]
+   public void TestGetBoatsByEngineMethod()
+    {
+        Boat boat = new Boat("EK", "SailBoat", "EK432", 2020, false, 8.2, 4);
+        Boat boat2 = new Boat("DD", "MotorBoat", "DD32", 2020, true, 6.2, 2);
+        Boat boat3 = new Boat("EK47", "MotorBoat", "EK472026", 2024, true, 8, 4);
+
+        _boats.Add(boat);
+        _boats.Add(boat2);
+        _boats.Add(boat3);
+
+        List<Boat> BoatsNoEnigne = _boats.GetBoatsByEngine(false);
+
+        Assert.HasCount(1, BoatsNoEnigne);
+        Assert.Contains(boat, BoatsNoEnigne);
+        Assert.DoesNotContain(boat2, BoatsNoEnigne);
+        Assert.DoesNotContain(boat3, BoatsNoEnigne);
+    }
+
+    [TestMethod]
+    public void TestGetBoatsWithMinCapacityMethod()
+    {
+        Boat boat = new Boat("EK", "SailBoat", "EK432", 2020, false, 8.2, 2);
+        Boat boat2 = new Boat("DD", "MotorBoat", "DD32", 2020, true, 6.2, 3);
+        Boat boat3 = new Boat("EK47", "MotorBoat", "EK472026", 2024, true, 8, 4);
+        Boat boat4 = new Boat("DD435", "SailBoat", "DD23", 2023, false, 9, 5);
+
+        _boats.Add(boat);
+        _boats.Add(boat2);
+        _boats.Add(boat3);
+        _boats.Add(boat4);
+
+        List<Boat> MinCappacity = _boats.GetBoatsWithMinCapacity(4);
+
+        Assert.HasCount(2, MinCappacity);
+        Assert.Contains(boat3, MinCappacity);
+        Assert.Contains(boat4, MinCappacity);
+        Assert.DoesNotContain(boat2, MinCappacity);
+        Assert.DoesNotContain(boat, MinCappacity);
+    }
 }
