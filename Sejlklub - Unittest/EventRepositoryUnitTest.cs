@@ -118,6 +118,46 @@ namespace Sejlklub___Unittest
             Assert.AreEqual(1, result.Count);
 
         }
+        [TestMethod]
+        public void TestUpdateEvent()
+        {
+            //Arrange
+            EventRepository repository = new EventRepository();
+
+            Event newEvent = new Event(
+                "Summer Party",
+                "Summer Event",
+                DateTime.Now,
+                "Holbæk",
+                20,
+                "Planned",
+                true
+                );
+
+            repository.Add(newEvent);
+
+            //Act
+
+            repository.Update(
+                newEvent.ID,
+                "Sailing Day",
+                "Sailing Competion",
+                DateTime.Now,
+                "Holbæk",
+                30,
+                "Ongoing");
+
+            //Assert
+            Event? result = repository.GetById(newEvent.ID);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual("Sailing Day", result.Name);
+            Assert.AreEqual(30, result.MaxParticipants);
+            Assert.AreEqual("Ongoing", result.Status);
+            
+           
+
+        }
     }
 
 }
