@@ -6,7 +6,6 @@ namespace Projekt___Console.Models
 {
     public class Boat
     {
-        private static int _nextID = 1;
         public int ID { get; set; }
         public string Name { get; set; }
         public string Type { get; set; }
@@ -27,7 +26,6 @@ namespace Projekt___Console.Models
             Size = size;
             Capacity = capacity;
             NeedsMaintenance = false;
-            ID = _nextID++;
         }
 
         public override string ToString()

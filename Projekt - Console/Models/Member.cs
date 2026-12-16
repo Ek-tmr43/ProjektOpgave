@@ -6,8 +6,7 @@ namespace Projekt___Console.Models
 {
     public class Member
     {
-        private static int nextID = 1;
-        public int Id { get; private set;}
+        public int Id { get; internal set;}
         public string Name { get; private set; }
         public string Email { get; private set; }
         public int Phone { get; private set; }
@@ -18,7 +17,6 @@ namespace Projekt___Console.Models
             Name = name;
             Email = email;
             Phone = phone;
-            Id = nextID++;
             IsAdmin = isAdmin;
         }
         public void UpdateInfo(string name, string email, int phone)
