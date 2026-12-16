@@ -36,7 +36,7 @@ namespace Projekt___Console.Models
                 $"Build Year: {BuildYear}\n" +
                 $"Has engine: {Engine}\n" +
                 $"Size: {Size} meter(s)\n" +
-                $"Capacity: {Capacity}\n" +
+                $"Capacity: {Capacity} people\n" +
                 $"Needs Maintanance: {NeedsMaintenance}\n";
         }
     }

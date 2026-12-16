@@ -15,7 +15,7 @@ namespace Sejlklub___Unittest
         public void AddMemberTest()
         {
             MemberRepository repository = new MemberRepository();
-            Member member = new Member("Deniz", "Deniz@zealand.dk", 40004000);
+            Member member = new Member("Deniz", "Deniz@zealand.dk", "40004000");
 
             repository.Add(member);
 
@@ -28,8 +28,8 @@ namespace Sejlklub___Unittest
             
             MemberRepository repository = new MemberRepository();
 
-            Member member1 = new Member("Deniz", "deniz@zealand.dk", 40004000);
-            Member member2 = new Member("Emre", "emre@zealand.dk", 50005000);
+            Member member1 = new Member("Deniz", "deniz@zealand.dk", "40004000");
+            Member member2 = new Member("Emre", "emre@zealand.dk", "50005000");
 
             repository.Add(member1);
             repository.Add(member2);
@@ -45,7 +45,7 @@ namespace Sejlklub___Unittest
         {
             MemberRepository repository = new MemberRepository();
 
-            Member member = new Member("Deniz", "deniz@zealand.dk", 40004000);
+            Member member = new Member("Deniz", "deniz@zealand.dk", "40004000");
 
             repository.Add(member);
 
@@ -60,7 +60,7 @@ namespace Sejlklub___Unittest
         {
             MemberRepository repository = new MemberRepository();
 
-            Member member = new Member("Deniz", "deniz@zealand.dk", 40004000);
+            Member member = new Member("Deniz", "deniz@zealand.dk", "40004000");
             repository.Add(member);
 
             repository.Remove(member.Id);
@@ -73,23 +73,23 @@ namespace Sejlklub___Unittest
         {
             MemberRepository repository = new MemberRepository();
 
-            Member member = new Member("Deniz", "deniz@zealand.dk", 40004000);
+            Member member = new Member("Deniz", "deniz@zealand.dk", "40004000");
             repository.Add(member);
-            repository.Update(member.Id, "Deniz Dogru", "DenizDogru@zealand.dk", 50005000);
+            repository.Update(member.Id, "Deniz Dogru", "DenizDogru@zealand.dk", "50005000");
 
             Member? result = repository.GetById(member.Id);
             Assert.IsNotNull(result);
             Assert.AreEqual("Deniz Dogru", result.Name);
             Assert.AreEqual("DenizDogru@zealand.dk", result.Email);
-            Assert.AreEqual(50005000, result.Phone);
+            Assert.AreEqual("50005000", result.Phone);
         }
         [TestMethod]
         public void SearchMemberTest()
         {
             MemberRepository repository = new MemberRepository();
 
-            Member member1 = new Member("Deniz", "deniz@zealand.dk", 40004000);
-            Member member2 = new Member("Emre", "emre@zealand.dk", 50005000);
+            Member member1 = new Member("Deniz", "deniz@zealand.dk", "40004000");
+            Member member2 = new Member("Emre", "emre@zealand.dk", "50005000");
             repository.Add(member1);
             repository.Add(member2);
 
@@ -104,7 +104,7 @@ namespace Sejlklub___Unittest
         {
             MemberRepository repository = new MemberRepository();
 
-            Member member = new Member("Deniz", "deniz@zealand.dk", 40004000);
+            Member member = new Member("Deniz", "deniz@zealand.dk", "40004000");
 
             repository.Add(member);
 

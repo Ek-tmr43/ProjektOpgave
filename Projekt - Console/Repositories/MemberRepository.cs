@@ -53,7 +53,7 @@ namespace Projekt___Console.Repositories
 
         
 
-        public void Update(int id, string name, string email, int phone)
+        public void Update(int id, string name, string email, string phone)
         {
             Member? member = GetById(id);
 
