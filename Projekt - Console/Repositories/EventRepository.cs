@@ -22,6 +22,7 @@ namespace Projekt___Console.Repositories
             _events.Add(newEvent.ID, newEvent);
 
         }
+        
         public void Remove (int id)
         {
             if (!_events.ContainsKey(id))

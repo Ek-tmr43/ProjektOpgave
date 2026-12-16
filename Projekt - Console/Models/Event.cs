@@ -13,6 +13,8 @@ namespace Projekt___Console.Models
         public DateTime EventDate { get;  private set; }
         public string Location { get; private set; } 
         public int MaxParticipants { get; private set; }
+        public string Status { get; private set; }
+        public bool IsAvailsble { get; private set; }
 
         public Event (string name, string description, DateTime eventDate, string location, int maxParticipants)
         {
@@ -22,6 +24,7 @@ namespace Projekt___Console.Models
             EventDate = eventDate;
             Location = location;
             MaxParticipants = maxParticipants;
+            Status = Status; 
         }
 
         public void UpdateInfo (string name, string description, DateTime eventDate, string location, int maxParticipants)
