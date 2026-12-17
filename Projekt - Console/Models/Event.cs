@@ -28,7 +28,7 @@ namespace Projekt___Console.Models
             IsAvailable = isAvailble;
         }
 
-        public void UpdateInfo (string name, string description, DateTime eventDate, string location, int maxParticipants, string status)
+        public void UpdateInfo (string name, string description, DateTime eventDate, string location, int maxParticipants, string status, bool isAvailble)
         {
             Name = name;
             Description = description;
@@ -36,15 +36,18 @@ namespace Projekt___Console.Models
             Location = location;
             MaxParticipants = maxParticipants;
             Status = status;
+            IsAvailable = isAvailble;
         }
         public override string ToString()
         {
             return $" ID:{ID}\n" +
-                $" Name:{ Name}\n" +
-                $" EventDate: { EventDate}\n" +
-                $"Description: { Description}\n" +
-                $" Location:{ Location} \n" +
-                $"Max Participants:{ MaxParticipants}";
+                $" Name:{Name}\n" +
+                $" EventDate: {EventDate}\n" +
+                $"Description: {Description}\n" +
+                $" Location:{Location} \n" +
+                $"Max Participants:{MaxParticipants}" +
+                $"Status:{Status}\n" +
+                $"Is Available:{IsAvailable}";
         }
        
         

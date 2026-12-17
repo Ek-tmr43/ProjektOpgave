@@ -145,7 +145,8 @@ namespace Sejlklub___Unittest
                 DateTime.Now,
                 "Holbæk",
                 30,
-                "Ongoing");
+                "Ongoing",
+                true);
 
             //Assert
             Event? result = repository.GetById(newEvent.ID);
