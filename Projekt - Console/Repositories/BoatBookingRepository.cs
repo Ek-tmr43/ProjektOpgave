@@ -12,7 +12,7 @@ namespace Projekt___Console.Repositories
     {
    
             public List<BoatBooking> _bookings;
-            public int _nextId;
+        public int _nextId;
 
             public BoatBookingRepository()
             {
@@ -24,7 +24,7 @@ namespace Projekt___Console.Repositories
             public BoatBooking Add(BoatBooking booking)
             {
                 booking.IsAvailable = CheckAvailability(
-                    booking.BoatId,
+                    booking.Boat.ID,
                     booking.StartDate,
                     booking.EndDate);
 
@@ -65,7 +65,7 @@ namespace Projekt___Console.Repositories
                 }
 
                 if (!CheckAvailability(
-                    booking.BoatId,
+                    booking.Boat.ID,
                     booking.StartDate,
                     booking.EndDate,
                     id))
@@ -75,8 +75,8 @@ namespace Projekt___Console.Repositories
                 }
 
                 existingBooking.Name = booking.Name;
-                existingBooking.MemberId = booking.MemberId;
-                existingBooking.BoatId = booking.BoatId;
+                existingBooking.Member.Id = booking.Member.Id;
+                existingBooking.Boat.ID = booking.Boat.ID;
                 existingBooking.StartDate = booking.StartDate;
                 existingBooking.EndDate = booking.EndDate;
                 existingBooking.IsAvailable = true;
@@ -122,7 +122,7 @@ namespace Projekt___Console.Repositories
                 }
 
             return !_bookings.Any(b =>
-                b.BoatId == boatId &&
+                b.Boat.ID == boatId &&
                 b.ID != excludeId &&
                 b.Status != "Cancelled" &&
                 startDate < b.EndDate &&

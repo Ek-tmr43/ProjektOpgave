@@ -10,8 +10,8 @@ namespace Projekt___Console.Models
         //properties
         public int ID { get; set; }
         public string Name { get; set; }
-        public int MemberId { get; set; }
-        public int BoatId { get; set; }
+        public Member Member { get; set; }
+        public Boat Boat { get; set; }
         public DateTime StartDate { get; set;}
         public DateTime EndDate { get; set; }
         public string Status { get; set; }
@@ -19,43 +19,17 @@ namespace Projekt___Console.Models
 
         //oprettet konstruktør med 8 parametre for at angive alle booking oplysninger til et nyt objekt.//
         // Benytte "&&" da både  "IsAvailable", og "Checkdate" skal være gyldige før resultatet kan være "true".//
-        public BoatBooking(int id, string name, int memberId, int boatId, DateTime startDate, DateTime endDate,
-            string status, bool isAvailable)
+        public BoatBooking(Member member, Boat boat, DateTime startDate, DateTime endDate,
+             bool isAvailable)
         {
-            ID = id;
-            Name = name;
-            MemberId = memberId;
-            BoatId = boatId;
+            Member = member;
+            Boat = boat;
             StartDate = startDate;
             EndDate = endDate;
-            Status = status;
+            Status = "Pending";
             IsAvailable = isAvailable && CheckDate();
         }
 
-        //Oprettet parameterløs konstruktør for at tildele oplysninger efterfølgende.//
-        public BoatBooking()
-        {
-            Name = "";
-            Status = "Pending";
-            StartDate = DateTime.Today;
-            EndDate = DateTime.Today.AddDays(1);
-            IsAvailable = true;
-        }
-
-        //oprettet constructor med 6 parameter, som er constructor overloading for at gøre de
-        public BoatBooking(int id, string name,
-            int memberId, int boatId,
-            DateTime startDate, DateTime endDate)
-        {
-            ID = id;
-            Name = name;
-            MemberId = memberId;
-            BoatId = boatId;
-            StartDate = startDate;
-            EndDate = endDate;
-            Status = "Pending";
-            IsAvailable = CheckDate();
-        }
 
 
         public bool CheckDate()
@@ -97,9 +71,9 @@ namespace Projekt___Console.Models
         public override string ToString()
         {
             return $"BoatBookingID: {ID}, " +
-                   $"Name: {Name}, " +
-                   $"Member ID: {MemberId}, " +
-                   $"Boat ID: {BoatId}, " +
+                   $"Name: {Member.Name}, " +
+                   $"Member ID: {Member.Id}, " +
+                   $"Boat ID: {Boat.ID}, " +
                    $"StartDate: {StartDate:dd-MM-yyyy}, " +
                    $"EndDate: {EndDate:dd-MM-yyyy}, " +
                    $"Status: {Status}, " +

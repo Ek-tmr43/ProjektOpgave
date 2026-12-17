@@ -37,8 +37,11 @@ boatMaintenanceRepo.Add(bm1);
 
 //Oprettelse af Members
 Member member1 = new Member("Lars Bo", "Larsbo@gmail.com", "+45 42506723");
+Member member2 = new Member("gfdsg Bo", "Larsbo@gmail.com", "+45 42506723");
 
 //Tilføjelse af Members til Reposiory
+memberRepo.Add(member1);
+memberRepo.Add(member2);
 
 //Oprettelse af Events
 Event event1 = new Event("MotorBoat party", "Mød op med din motorbåd og lad os hygge", new DateTime(2026, 12, 26, 15, 00, 00),"Hillerrød SailClub", 100, "..", true);
@@ -46,9 +49,22 @@ Event event1 = new Event("MotorBoat party", "Mød op med din motorbåd og lad os
 //Tilføjelse af Events til Repository
 eventRepo.Add(event1);
 
-//Oprettelse af Bookings'
 
+
+
+ //Sekvensdiagram
+Boat boat7 = boatRepo.GetByID(boat.ID);
+Console.WriteLine(boat7);
+
+//Oprettelse af Bookings
+BoatBooking boatBooking1 = new BoatBooking(member1, boat7, new DateTime(2026, 12, 17), new DateTime(2026, 12, 18), true);
+
+Console.WriteLine(boatBooking1);
+boatBookingRepo.Add(boatBooking1);
+Console.WriteLine(boatBooking1);
 
 //Tilføjelse af Bookigns til BookingsRepository
+
+
 
 
