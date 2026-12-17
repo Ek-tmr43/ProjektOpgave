@@ -4,9 +4,9 @@ using System.Text;
 
 namespace Projekt___Console.Exceptions
 {
-    public class EventNotAvailablaExpection : Exception
+    public class EventNotAvailableException : Exception
     {
-        public EventNotAvailablaExpection ( string messege) :base (messege)
+        public EventNotAvailableException ( string messege) :base (messege)
         {
 
         }

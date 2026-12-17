@@ -34,7 +34,7 @@ namespace Projekt___Console.Repositories
             }
             if (!selectedEvent.IsAvailable)
             {
-                throw new EventNotAvailablaExpection("Event is not available for registration");
+                throw new EventNotAvailableException("Event is not available for registration");
             }
            
 

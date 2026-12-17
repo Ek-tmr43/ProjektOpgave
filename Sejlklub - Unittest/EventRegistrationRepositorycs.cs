@@ -192,7 +192,7 @@ namespace Sejlklub___Unittest
 
             Event newEvent = new Event(
                 "Sailing Day",
-                "Sailing Competion",
+                "Sailing Competition",
                 DateTime.Now,
                 "Holbaek",
                 1,
@@ -213,6 +213,30 @@ namespace Sejlklub___Unittest
             Assert.ThrowsExactly<EventFullyBookedException>(
                 () => repository.Add(registration2));
         }
+        [TestMethod]
+        public void TestEventNotAvailable()
+        {
+            Member member = CreateMember();
+
+            Event newEvent = new Event(
+                "Closed Event",
+                "This event is not available",
+                DateTime.Now,
+                "Holbaek",
+                20,
+                "Planned",
+                false);
+
+            eventRepository.Add(newEvent);
+
+            EventRegistration registration = new EventRegistration(
+                member.Id, newEvent.ID, DateTime.Now);
+
+            Assert.ThrowsExactly<EventNotAvailableException>(
+                () => repository.Add(registration));
+        }
     }
 }
+    
+
 
