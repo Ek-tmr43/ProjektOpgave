@@ -20,6 +20,9 @@ namespace Projekt___Console.Models
             RegistrationDate = registrationDate;
         }
 
+
+        //// Metoden viser en besked, når en tilmelding bliver aflyst.
+
         public void Cancel ()
         {
             Console.WriteLine("Registration canselled");

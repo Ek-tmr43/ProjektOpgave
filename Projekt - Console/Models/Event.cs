@@ -6,6 +6,8 @@ namespace Projekt___Console.Models
 {
     public class Event
     {
+        //properties
+        //De bruges til at gemme oplysninger om en begivenhed.
         private static int _nextID = 1;
         public int ID { get; private set; }
         public string Name { get; private set; } 
@@ -16,7 +18,9 @@ namespace Projekt___Console.Models
         public string Status { get; private set; }
         public bool IsAvailable { get; private set; } = true;
 
-        public Event (string name, string description, DateTime eventDate, string location, int maxParticipants, string status, bool isAvailble)
+        // Constructoren : opretter en ny event.
+        public Event (string name, string description, DateTime eventDate, string location, int maxParticipants, string status, bool isAvailable)
+        // Parameter er de oplysninger, son konstruktøren modtager udefra.
         {
             ID= _nextID++;
             Name = name;
@@ -25,10 +29,10 @@ namespace Projekt___Console.Models
             Location = location;
             MaxParticipants = maxParticipants;
             Status = status;
-            IsAvailable = isAvailble;
+            IsAvailable = isAvailable;
         }
-
-        public void UpdateInfo (string name, string description, DateTime eventDate, string location, int maxParticipants, string status, bool isAvailble)
+        //Opdaterer oplysningerne på en eksisterende begivenhed.
+        public void UpdateInfo (string name, string description, DateTime eventDate, string location, int maxParticipants, string status, bool isAvailable)
         {
             Name = name;
             Description = description;
@@ -36,8 +40,10 @@ namespace Projekt___Console.Models
             Location = location;
             MaxParticipants = maxParticipants;
             Status = status;
-            IsAvailable = isAvailble;
+            IsAvailable = isAvailable;
         }
+
+        //// ToString() bruges til at vise alle oplysninger om begivenheden som tekst.
         public override string ToString()
         {
             return $" ID:{ID}\n" +
