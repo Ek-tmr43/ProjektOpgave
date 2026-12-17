@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Metrics;
 using System.Text;
 
 namespace Projekt___Console.Models
@@ -7,7 +8,7 @@ namespace Projekt___Console.Models
 
     public class BoatBooking
     {
-        //properties
+        
         public int ID { get; set; }
         public string Name { get; set; }
         public Member Member { get; set; }
@@ -31,7 +32,7 @@ namespace Projekt___Console.Models
         }
 
 
-
+        
         public bool CheckDate()
         {
             if (StartDate.Date < DateTime.Today)
@@ -47,7 +48,7 @@ namespace Projekt___Console.Models
             return true;
         }
 
-
+       
         public void Confirm()
         {
             if (IsAvailable && CheckDate())
@@ -61,7 +62,7 @@ namespace Projekt___Console.Models
             }
         }
 
-
+        
         public void Cancel()
         {
             Status = "Cancelled";
