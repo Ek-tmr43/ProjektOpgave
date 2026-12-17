@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Metrics;
 using System.Text;
 
 namespace Projekt___Console.Models
@@ -17,12 +18,12 @@ namespace Projekt___Console.Models
         public string Status { get; set; }
         public bool IsAvailable { get; set; } = true;
 
-        //oprettet konstruktør med 8 parametre for at angive alle booking oplysninger til et nyt objekt.//
+        //oprettet konstruktør med 7 parametre for at angive alle booking oplysninger til et nyt objekt.//
         // Benytte "&&" da både  "IsAvailable", og "Checkdate" skal være gyldige før resultatet kan være "true".//
-        public BoatBooking(int id, string name, int memberId, int boatId, DateTime startDate, DateTime endDate,
+        public BoatBooking( string name, int memberId, int boatId, DateTime startDate, DateTime endDate,
             string status, bool isAvailable)
         {
-            ID = id;
+            
             Name = name;
             MemberId = memberId;
             BoatId = boatId;
@@ -32,32 +33,9 @@ namespace Projekt___Console.Models
             IsAvailable = isAvailable && CheckDate();
         }
 
-        //Oprettet parameterløs konstruktør for at tildele oplysninger efterfølgende.//
-        public BoatBooking()
-        {
-            Name = "";
-            Status = "Pending";
-            StartDate = DateTime.Today;
-            EndDate = DateTime.Today.AddDays(1);
-            IsAvailable = true;
-        }
+          
 
-        //oprettet constructor med 6 parameter, som er constructor overloading for at gøre de
-        public BoatBooking(int id, string name,
-            int memberId, int boatId,
-            DateTime startDate, DateTime endDate)
-        {
-            ID = id;
-            Name = name;
-            MemberId = memberId;
-            BoatId = boatId;
-            StartDate = startDate;
-            EndDate = endDate;
-            Status = "Pending";
-            IsAvailable = CheckDate();
-        }
-
-
+        // Oprette CheckDate() metode for at valdiere Bookingperiode//
         public bool CheckDate()
         {
             if (StartDate.Date < DateTime.Today)
@@ -73,7 +51,7 @@ namespace Projekt___Console.Models
             return true;
         }
 
-
+        // Oprette Confirm() metode for at bekræfter hvis betngelserne er opfyld//
         public void Confirm()
         {
             if (IsAvailable && CheckDate())
@@ -87,7 +65,7 @@ namespace Projekt___Console.Models
             }
         }
 
-
+        
         public void Cancel()
         {
             Status = "Cancelled";
