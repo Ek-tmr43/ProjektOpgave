@@ -8,7 +8,7 @@ namespace Projekt___Console.Models
 
     public class BoatBooking
     {
-        //properties
+        
         public int ID { get; set; }
         public string Name { get; set; }
         public int MemberId { get; set; }
@@ -18,8 +18,7 @@ namespace Projekt___Console.Models
         public string Status { get; set; }
         public bool IsAvailable { get; set; } = true;
 
-        //oprettet konstruktør med 7 parametre for at angive alle booking oplysninger til et nyt objekt.//
-        // Benytte "&&" da både  "IsAvailable", og "Checkdate" skal være gyldige før resultatet kan være "true".//
+        
         public BoatBooking( string name, int memberId, int boatId, DateTime startDate, DateTime endDate,
             string status, bool isAvailable)
         {
@@ -35,7 +34,7 @@ namespace Projekt___Console.Models
 
           
 
-        // Oprette CheckDate() metode for at valdiere Bookingperiode//
+        
         public bool CheckDate()
         {
             if (StartDate.Date < DateTime.Today)
@@ -51,7 +50,7 @@ namespace Projekt___Console.Models
             return true;
         }
 
-        // Oprette Confirm() metode for at bekræfter hvis betngelserne er opfyld//
+       
         public void Confirm()
         {
             if (IsAvailable && CheckDate())
